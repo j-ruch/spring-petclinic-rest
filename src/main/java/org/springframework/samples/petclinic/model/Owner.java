@@ -24,6 +24,7 @@ import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Pattern;
 
+import java.io.Serializable;
 import java.util.*;
 
 /**
@@ -36,7 +37,7 @@ import java.util.*;
  */
 @Entity
 @Table(name = "owners")
-public class Owner extends Person {
+public class Owner extends Person implements Serializable {
     @Column(name = "address")
     @NotEmpty
     private String address;

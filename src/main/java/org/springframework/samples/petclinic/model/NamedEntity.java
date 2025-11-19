@@ -20,6 +20,8 @@ import jakarta.persistence.MappedSuperclass;
 
 import jakarta.validation.constraints.NotEmpty;
 
+import java.io.Serializable;
+
 
 /**
  * Simple JavaBean domain object adds a name property to <code>BaseEntity</code>. Used as a base class for objects
@@ -29,7 +31,7 @@ import jakarta.validation.constraints.NotEmpty;
  * @author Juergen Hoeller
  */
 @MappedSuperclass
-public class NamedEntity extends BaseEntity {
+public class NamedEntity extends BaseEntity implements Serializable {
 
     @Column(name = "name")
     @NotEmpty

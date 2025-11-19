@@ -21,6 +21,8 @@ import org.springframework.beans.support.PropertyComparator;
 
 import jakarta.persistence.*;
 import jakarta.xml.bind.annotation.XmlElement;
+
+import java.io.Serializable;
 import java.util.*;
 
 /**
@@ -33,7 +35,7 @@ import java.util.*;
  */
 @Entity
 @Table(name = "vets")
-public class Vet extends Person {
+public class Vet extends Person implements Serializable {
 
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "vet_specialties", joinColumns = @JoinColumn(name = "vet_id"),

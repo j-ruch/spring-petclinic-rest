@@ -17,6 +17,8 @@ package org.springframework.samples.petclinic.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotEmpty;
+
+import java.io.Serializable;
 import java.time.LocalDate;
 
 /**
@@ -26,7 +28,7 @@ import java.time.LocalDate;
  */
 @Entity
 @Table(name = "visits")
-public class Visit extends BaseEntity {
+public class Visit extends BaseEntity implements Serializable {
 
     /**
      * Holds value of property date.

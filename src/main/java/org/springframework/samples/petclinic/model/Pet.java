@@ -19,6 +19,8 @@ import org.springframework.beans.support.MutableSortDefinition;
 import org.springframework.beans.support.PropertyComparator;
 
 import jakarta.persistence.*;
+
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -32,7 +34,7 @@ import java.util.*;
  */
 @Entity
 @Table(name = "pets")
-public class Pet extends NamedEntity {
+public class Pet extends NamedEntity implements Serializable {
 
     @Column(name = "birth_date", columnDefinition = "DATE")
     private LocalDate birthDate;
